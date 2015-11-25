@@ -29,7 +29,7 @@ Sends sales transaction to ECR-POS
 Used for getting order error conditions from ECR-POS
 
 ####2.6 [Stock Control](stock-control)
-Used for getting order error conditions from ECR-POS
+Used for getting stock and series from ECR-POS
 
 ###3. GMP-WS
 
