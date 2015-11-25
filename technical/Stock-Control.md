@@ -21,9 +21,7 @@
 
   * **Code:** 200 <p>
   	**Content:** `ResultDetails : string (1500) `
- 
- 	Note: OrderInfo must contain a valid [GMPToken](Get-GMPToken) as a [CustomTag](Object-Definitions#customtag) field of ReferenceNumber type, otherwise it will be rejected by TPS system.
- 	
+  		
 * **Error Response:**
 
   * **Code:** 401 UNAUTHORIZED  
