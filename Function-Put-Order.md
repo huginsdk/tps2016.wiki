@@ -16,25 +16,22 @@ The Order details that were received by [Get Order](get-order), are validated by
    `order_id=[string]` Order that had an error at ECR-POS  
    `okc_id=[string]` Device Fiscal Serial Id  
    `password=[string]` Device Password  
-   `error_code=[string]` (See below table)  
-   `error_desc=[string]`    
+   `error_code=[string]` [(ErrorCode list)](put-order#error-codes-reference)
+   `error_desc=[string]` [(ErrorDesc List)](put-order#error-codes-reference)
    
-*  **Data Params**
-
-   None
-
 * **Success Response:**
 
-  * **Code:** 200 <br />
+  * **HttpCode:** 200 <br />
  
 * **Error Response:**
 
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `error : "You are unauthorized to make this request." ` 
+  * **HttpCode:** 401 UNAUTHORIZED 
+    **HttpContent:** `result - string ` 
 
   OR
     
-  * **Code:** 404 ORDER NOT FOUND  
+  * **HttpCode:** 404 ORDER NOT FOUND  
+    **HttpContent:** `result - string ` 
 
 ###Error codes reference
 
