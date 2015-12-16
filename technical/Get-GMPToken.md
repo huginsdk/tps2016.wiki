@@ -1,4 +1,4 @@
-# **You have to contact us for GMPToken webservice**
+ **This feature is not currently active **
 
 Returns fiscal token which is required to validate subsequent [Get Order](get-order) response.
 
@@ -18,25 +18,21 @@ Returns fiscal token which is required to validate subsequent [Get Order](get-or
    `erp_id=[string]` Unique ID for customer  
    `password=[string]` ERP system password provided to customer  
    `gib_licence_code=[string]` Revenue Authority Approval licence code  
-   
-*  **Data Params**
-
-   None
 
 * **Success Response:**
 
-  * **Code:** 200 <br />
-    **Content:** `{ tokenId : 6z1ronjcsa2yyu569vm4}`
+  * **HttpCode:** 200 <br />
+    **HttpContent:** `6z1ronjcsa2yyu569vm4` - tokenid value
  
 * **Error Response:**
 
-  * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error : "ERP user doesn't exist" }`
+  * **HttpCode:** 404 NOT FOUND
+    **HttpContent:** `"ERP user doesn't exist"`
 
   OR
 
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+  * **HttpCode:** 401 UNAUTHORIZED
+    **HttpContent:** `"You are unauthorized to make this request."`
     
 * **Sample Call:**
 
