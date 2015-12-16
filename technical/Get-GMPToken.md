@@ -1,4 +1,4 @@
- **This feature is not currently active **
+****This feature is not currently active ****
 
 Returns fiscal token which is required to validate subsequent [Get Order](get-order) response.
 
