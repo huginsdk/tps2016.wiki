@@ -5,7 +5,7 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | field name | description  |  type |
 | --- | --- | --- |
 | OkcId | ECR-POS Fiscal ID | String (10) |
-| DocumentType | DocumentType(1-receipt, 2-invoice info) | Int (1..2) |
+| DocumentType | [DocumentType](Object-Definitions#documenttypes)| Int (1..7) |
 | DocumentNo | Receipt Number | Int (1.9999) |
 | InvoiceNo | Invoice Number | String |
 | InvoiceDate | Invoice Date | Date |
@@ -14,19 +14,30 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | CashierNum | Cashier (Clerck) Id | Int (1..9) |
 | SalesPerson | Sales Person Id | Int  max (999.999) |
 | CashInOutSerial | Cash In/Out RerefenceNumber | String max(32) |
-| SaleItems[] | SaleItems | ItemInfo (0..128) |
-| PayItems[] | PaymentItems | PaymentInfo (0..10) |
+| SaleItems[] | SaleItems | [ItemInfo](Object-Definitions#iteminfo) (0..128) |
+| PayItems[] | PaymentItems | [PaymentInfo](Object-Definitions#paymentinfo) (0..10) |
 | SalesTotal | SalesTotal | Int max (999.999) |
-| DiscountTotal | Discount Total | Int max (999.999) |
-| DiscountRate | Discount Rate(if The amount entered, this is not important) | Int (1..99) |
-| DiscountNotes[] | Discount Notes | String[] (0..10) |
+| DiscountCode | DiscountCode Content | String max(32) |
+| DiscountInfo | Discount Information | [DiscountInfo](Object-Definitions#discountinfo) |
 | FooterNotes[] | Footer Notes | String[] (0..10) |
-| CustomerInfo | Customer ınformatıon | CustomerInfo |
-| CustomTags[] | Custom Tags | CustomTag(0..10) |
+| CustomerInfo | Customer Informatıon | [CustomerInfo](Object-Definitions#customerinfo) |
+| CustomTags[] | Custom Tags | [CustomTag](Object-Definitions#customtag)(0..10) |
 | OrderCode | Sipariş Kodu (Provizyon Id) | String (20) |
 | UserName | OKM Kullanıcı Adı | String (20) |
-| OperationCode | Operasyon Kodu | String (20) |  
+| OperationCode | Operasyon Kodu | String (20) |
+| TokenId | Id for GetOrder | String (10) |  
 
+###DocumentTypes
+
+| field name | value  |  type |
+| --- | --- | --- |
+| Receipt | 1 | int |
+| Invoice | 2 | int |
+| EInvoice | 3 | int |
+| EArchive | 4 | int |
+| Food | 5 | int |
+| Parking | 6 | int |
+| Prepayment | 7 | int |
 
 ###ItemInfo
  Each line item in the sales document is represented by ItemInfo object  
@@ -44,6 +55,12 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | SalesPerson | SaleItem Sales Person Id | Int  max (999.999) |
 | ProductSerialNum| Product Serial Number | String max(32) |
 | ItemNotes[] | Sale Item Notes | string |
+| DiscountInfo | Discount Information | [DiscountInfo](Object-Definitions#discountinfo) |
+| Weighable | [Weighable Code](Object-Definitions#getproducts-result) | String max (1) |
+| Price | Price | Decimal max (999.999,99) |
+| OwnerCode | OwnerCode | Int  max (999.999) |
+
+
 
 Note: Department sales (if enabled on ECRPOS) are identified as PLUNo=0 
 ###PaymentInfo
@@ -53,7 +70,7 @@ Each payment line item on the sales document is represented by PaymentInfo objec
 | field name | description  |  type |
 | --- | --- | --- |
 | Amount | Amount | Decimal max (999.999,99) |
-| PaymentType | Payment Type | PaymentTypes |
+| PaymentType | Payment Type | [PaymentTypes](Object-Definitions#paymenttypes) |
 | InstallmentNo | Installment count | Int (1..99) |
 | CreditId | ECRPOS credit button Number(0 for EFT transaction, 1-4 for buttons on device) | Int (1..4) |
 | Definition | Definition | String max (30) |
@@ -64,12 +81,12 @@ Each payment line item on the sales document is represented by PaymentInfo objec
 
 ###PaymentTypes
 
-| field name | description  |  type |
+| field name | value  |  type |
 | --- | --- | --- |
-| Cash - 1 | Cash | Enum |
-| Check - 2 | Check | Enum |
-| Credit – 3 | Credit | Enum |
-| Currency - 4 | Currency | Enum |
+| Cash | 1 | Int |
+| Check | 2 | Int |
+| Credit | 3 | Int |
+| Currency | 4 | Int |
 
 ###CustomerInfo
 
@@ -90,10 +107,24 @@ Types of CustomTag info
 
 | **Type** | **Description** |
 | --- | --- |
-| 1 | Order Number |
-| 2 | Discount Number |
-| 3 | Reference Number |
 | 4 | Vendor code |
+
+###GetProducts result 
+Length|Description
+---|---
+1	|Flag (1 if used, 0 if not used) – all active products should start with 1
+6	|Plu number (leftpad with 0)
+20	|Barcode(right pad with spaces)
+20	|Product name (right pad with spaces)
+9	|Unit price in cents (left pad with 0)
+2	|Department code (01-08)
+4	|Unit (complete with spaces on the right)
+1	|“E”: weighted<br>“H”   Not weighted <br> “P”: Default price can be overriden by cashier <br> “S”:  Used for selling products with serial number tracking requirement
+6	|Category ID(left pad with 0’s) note: future use purpose only
+10	|Second unit price (left pad with 0’s) future use purpose only
+1	|Stock Control Flag(0-1)
+2	|Reference Code (Owner Code)
+2	|Carrige return + line feed
 
 ```javascript
 Example SalesInfo and related objects
@@ -195,19 +226,3 @@ Example SalesInfo and related objects
   "ZNo": 14
 }
 ```
-###GetProducts result 
-Length|Description
----|---
-1	|Flag (1 if used, 0 if not used) – all active products should start with 1
-6	|Plu number (leftpad with 0)
-20	|Barcode(right pad with spaces)
-20	|Product name (right pad with spaces)
-9	|Unit price in cents (left pad with 0)
-2	|Department code (01-08)
-4	|Unit (complete with spaces on the right)
-1	|“E”: weighted<br>“H”   Not weighted <br> “P”: Default price can be overriden by cashier <br> “S”:  Used for selling products with serial number tracking requirement
-6	|Category ID(left pad with 0’s) note: future use purpose only
-10	|Second unit price (left pad with 0’s) future use purpose only
-1	|Stock Control Flag(0-1)
-2	|Reference Code (Owner Code)
-2	|Carrige return + line feed
