@@ -18,56 +18,45 @@ This function is periodically called from ECR-POS in order to update product cat
    
     **Optional:**
       
-   `last_update_date=[DateTime]` Last update date of the product database on ECR-POS 
-   
-*  **Data Params**
-
-   None
+   `last_update_date=[DateTime] 
+   yyyy-MM-dd hh:MM:ss` Last update date of the product database on ECR-POS 
 
 * **Success Response:**
 
-  * **Code:** 200 <br />
-    **Content:** `result` note: [custom format](Object-Definitions#getproducts-result), not json
+  * **HttpCode:** 200
+    **HttpContent:** `result` note: [custom format](Object-Definitions#getproducts-result), not json
+
+	**You must separate the products "\\\r\\\n" characters.** 
+	\r\n -> \u000D\u000A
  
 * **Error Response:**
 
-  * **Code:** 404 NOT FOUND <br />
-    **Content:** `error : "No products found" `
+  * **HttpCode:** 404 NOT FOUND
+    **HttpContent:** ` result - string`
 
   OR
 
-  * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `error : "You are unauthorized to make this request." `
+  * **HttpCode:** 401 UNAUTHORIZED
+    **HttpContent:** ` result - string`
+
 * **Sample WebService Code:**
 
 		 [OperationContract]
-		 [WebGet(UriTemplate = "products?okc_id={okc_id}&password={password}&last_update_date={last_update_date}")]
+		 [WebGet(UriTemplate = "products?okc_id={okc_id}&password={password}&last_update_date={last_update_date}" , ResponseFormat = WebMessageFormat.Json)]
 		 string products(string okc_id, string password, string last_update_date)
 		 {
 			 //todo code here
 		 }  
-* **Sample Call:**
 
-  ```javascript
-    $.ajax({
-      url: "/products?fiscal_id=FO00150111&password=fj1sw6q27r1omq",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
-  ```
   
 
 * **Sample result:** <p>
 
 ```
-
 100000100000001234567890123BESLER ACIK SOSIS     00010000001KG  E0000101000000000135  
 100000200000001234567890123MARLBORO UZUN SIGARA  00020000002KG  H0000202000000000  
 100000300000001234567890123POLONEZ DANA ACIK SO  00030000003ADETD0000303000000000  
-100000400000001234567890123MARET 5LI SOSIS       00040000004ADETM0000404000000000   
+100000400000001234567890123MARET 5LI SOSIS       00040000004ADETM0000404000000000  
 100000500000001234567890123MARET 10LU SOSIS      00050000005KUTUE0000505000000000012  
 100000600000001234567890123BESLER VAK.SOSIS      00060000006KOLİH0000606000000000   
 
