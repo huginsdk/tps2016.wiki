@@ -79,6 +79,14 @@ Each payment line item on the sales document is represented by PaymentInfo objec
 | CardNumber | Card Number | String (16) |
 | AcquirerId | AcquirerId | String |
 
+###DiscountInfo
+
+| field name | description  |  type |
+| --- | --- | --- |
+| DiscountTotal | Discount total value | Decimal max (999.999,99) |
+| DiscountRate | Discount rate value | Int (1..99) |
+| DiscountNotes[] | Discount notes | String |
+
 ###PaymentTypes
 
 | field name | value  |  type |
