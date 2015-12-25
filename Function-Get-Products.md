@@ -27,7 +27,7 @@ This function is periodically called from ECR-POS in order to update product cat
     **HttpContent:** `result` note: [custom format](Object-Definitions#getproducts-result), not json
 
 	**You must separate the products "\\\r\\\n" characters.** 
-	\r\n -> \u000D\u000A
+	\r\n -> \u000d\u000a
  
 * **Error Response:**
 
