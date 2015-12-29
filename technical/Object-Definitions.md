@@ -19,7 +19,7 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | SalesTotal | SalesTotal | Int max (999.999) |
 | DiscountCode | DiscountCode Content | String max(32) |
 | DiscountInfo | Discount Information | [DiscountInfo](Object-Definitions#discountinfo) |
-| FooterNotes[] | Footer Notes | String[] (0..10) |
+| FooterNotes[] | Footer Notes | String[] (0..10) max(25) |
 | CustomerInfo | Customer Informatıon | [CustomerInfo](Object-Definitions#customerinfo) |
 | CustomTags[] | Custom Tags | [CustomTag](Object-Definitions#customtag)(0..10) |
 | OrderCode | Sipariş Kodu (Provizyon Id) | String (20) |
