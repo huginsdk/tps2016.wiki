@@ -58,7 +58,7 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | DiscountInfo | Discount Information | [DiscountInfo](Object-Definitions#discountinfo) |
 | Weighable | [Weighable Code](Object-Definitions#getproducts-result) | String max (1) |
 | Price | Price | Decimal max (999.999,99) |
-| OwnerCode | OwnerCode | Int  max (999.999) |
+| OwnerCode | OwnerCode | String  (00..99) |
 
 
 
