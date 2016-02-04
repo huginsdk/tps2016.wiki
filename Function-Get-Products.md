@@ -23,20 +23,24 @@ This function is periodically called from ECR-POS in order to update product cat
 
 * **Success Response:**
 
+**The products should be sent sequentially with PluNo**
   * **HttpCode:** 200
+
     **HttpContent:** `result` note: [custom format](Object-Definitions#getproducts-result), not json
 
-	**You must separate the products "\\\r\\\n" characters.** 
+	**You must separate the products "\\\r\\\n" or "##" characters.** 
 	\r\n -> \u000d\u000a
  
 * **Error Response:**
 
   * **HttpCode:** 404 NOT FOUND
+
     **HttpContent:** ` result - string`
 
   OR
 
   * **HttpCode:** 401 UNAUTHORIZED
+
     **HttpContent:** ` result - string`
 
 * **Sample WebService Code:**
