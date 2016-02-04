@@ -59,6 +59,7 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | Weighable | [Weighable Code](Object-Definitions#getproducts-result) | String max (1) |
 | Price | Price | Decimal max (999.999,99) |
 | OwnerCode | OwnerCode | String  (00..99) |
+| StockControl| StockControl | Int(0-1) |
 
 
 
