@@ -19,6 +19,8 @@
 
 * **Success Response:**
 
+**If no sale send stock message on ResultDetails**
+
   * **Code:** 200 <p>
   	**Content:** `ResultDetails : string (1500) `
   		
@@ -40,4 +42,3 @@
 	       {
 	            //todo code here
 	       }
-
