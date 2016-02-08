@@ -25,7 +25,7 @@
 * **Error Response:**
 
   * **Code:** 401 UNAUTHORIZED  
-    **Content:** `ResultDetails : string (64) `<p>
+    **Content:** `ResultDetails : string (40) `<p>
     
   **Sample Call Uri**
   stock?okc_id={okc_id}&password={password}&barcode={barcode}&serial={serial}&pluno={pluno}
