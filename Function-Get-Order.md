@@ -58,5 +58,5 @@ _You should send this content for try order web service function_
             "PaymentType": 1
         }],
         "SalesTotal": 5.0,
-        "OrderCode": ""
+        "OrderCode": "ABC123"
     }
