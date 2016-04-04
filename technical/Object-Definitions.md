@@ -34,7 +34,7 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 
 3# If Cash I/O function is performed on the ECR will print a information receipt. It value must be entered for start document. Entered value is sent to CashInOutSerial field.
 
-4# This field is related to GetDiscount flow. Please see this method description for details.
+4# This field is related to GetDiscount flow. Please [see](Function-Get-Discount) this method description for details.
 
 5# This field is used when a subtotal discount is applied to sales document either by manual ECR operation or as part of an order sent to ECR.  
 
@@ -65,27 +65,29 @@ Each sale (receipt, invoice..) is represented by SalesInfo object
 | VatRate | VAT rate | Int (0..99) | *
 | Definition | The name of item | String max (20) |
 | Barcode | Barcode number | String max (20) |
-| ReferenceCode | Reference code of Item | String max (32) | * |
-| SalesPerson | Sales person id of Item | Int  max (999.999) | *1# |
-| ProductSerialNum| Serial number of product / Second Barcode Number | String max(32) | *2# |
+| ReferenceCode | Reference code of Item | String max (32) | *1# |
+| SalesPerson | Sales person id of Item | Int  max (999.999) | *2# |
+| ProductSerialNum| Serial number of product / Second Barcode Number | String max(32) | *3# |
 | ItemNotes[] | Notes of item | string | * |
-| DiscountInfo | Discount information of Item | [DiscountInfo](Object-Definitions#discountinfo) | *3# |
+| DiscountInfo | Discount information of Item | [DiscountInfo](Object-Definitions#discountinfo) | *4# |
 | Weighable | [Weighable Code](Object-Definitions#getproducts-result) | String max (1) | * |
 | Price | Price of product | Decimal max (999.999,99) | * |
-| OwnerCode | OwnerCode OKC | String  (00..99) | *4# |
-| StockControl| StockControl for product | Int(0-1) | *5# |
+| OwnerCode | OwnerCode OKC | String  (00..99) | *5# |
+| StockControl| StockControl for product | Int(0-1) | *6# |
 
 Note: Department sales (if enabled on ECRPOS) are identified as PLUNo=0 
 
-1# TPS will populate this field if the option to prompt for SalesPerson is activate on theECR.
+1# TPS will populate this field if the option to prompt for ReferenceCode is active on the ECR.   
 
-2# ECR has to product update property. If has format(products result) value or order content 'S' ECR ask second barcode before selling items and value must send ProductSerialNum field.
+2# TPS will populate this field if the option to prompt for SalesPerson is activate on theECR.
 
-3# If apply product discount type, it must send discount information with this object.
+3# ECR has to product update property. If has format(products result) value or order content 'S' ECR ask second barcode before selling items and value must send ProductSerialNum field.
 
-4# It must install special application on ECR for use OwnerCode field.
+4# If apply product discount type, it must send discount [information](Object-Definitions#discountinfo) with this object.
 
-5# ECR has to product update property. If has format(products result) value or order content '1' ECR ask stock before selling items.
+5# It must install special application on ECR for use OwnerCode field.
+
+6# ECR has to product update property. If has format(products result) value or order content '1' ECR ask stock before selling items.
 
 ###PaymentInfo
 
@@ -96,14 +98,32 @@ Each payment line item on the sales document is represented by PaymentInfo objec
 | Amount | The amount of payment | Decimal max (999.999,99) |
 | PaymentType | Payment type | [PaymentTypes](Object-Definitions#paymenttypes) |
 | InstallmentNo | Installment count of payment(eft-pos) | Int (1..99) | *1#
-| CreditId | ECRPOS credit button Number(0 for Check / Currency(foreign cash) transactions, 1-3 for buttons on device) | Int (1..3) | *1#
+| CreditId | ECRPOS payment button number(0 for Check / Currency(foreign cash) transactions, 1-3 for buttons on device) | Int (1..3) | *1#
 | Definition | Name of payment type | String max (30) |
 | ReferenceCode | Id of Bank Operation | String max (30) | *1#
-| IssuerId | Issuer Id of bank | String (16)| *1#
+| IssuerId | Issuer Id of bank. Please [see]((Object-Definitions#bank_name_and_codes )). | String (16)| *1#
 | CardNumber | Masked number of credit card | String (16) | *1#
 | AcquirerId | Application(bank) short name | String (16) | *1#
 
-*1# if payment-type no credit*
+1# if payment-type no credit
+
+###Bank Name and Codes  
+
+| Name | Code |
+| --- | --- |
+| Vakıfbank | VAK |
+| HSBC | HSB |
+| Kuveyttürk | KUV |
+| Albaraka | ALB |
+| TFKB | TFK |
+| Denizbank | DNZ |
+| TEB | TEB |
+| Halkbank | HAL |
+| İNGbank | ING |
+| YapıKredi | YKB |
+| Garanti | GRN |
+| İşbank | ISB |
+| Akbank | AKB |
 
 ###DiscountInfo
 
@@ -177,7 +197,7 @@ _There are one product + cash payment type in sample._
     	"SaleItems": [{
     		"Quantity": 1.0,
     		"Amount": 5.0,
-    		"DepartmentId": 4
+    		"DepartmentId": 4.
     		"Definition": "URUN 1000",
     		"Barcode": "897253786445",
     		"Weighable": "H",
