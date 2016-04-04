@@ -101,7 +101,7 @@ Each payment line item on the sales document is represented by PaymentInfo objec
 | CreditId | ECRPOS payment button number(0 for Check / Currency(foreign cash) transactions, 1-3 for buttons on device) | Int (1..3) | *1#
 | Definition | Name of payment type | String max (30) |
 | ReferenceCode | Id of Bank Operation | String max (30) | *1#
-| IssuerId | Issuer Id of bank. Please [see]((Object-Definitions#bank_name_and_codes )). | String (16)| *1#
+| IssuerId | Issuer Id of bank. Please [see](Object-Definitions#bank-name-and-codes). | String (16)| *1#
 | CardNumber | Masked number of credit card | String (16) | *1#
 | AcquirerId | Application(bank) short name | String (16) | *1#
 
