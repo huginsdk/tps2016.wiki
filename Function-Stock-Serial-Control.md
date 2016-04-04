@@ -19,12 +19,12 @@
 
 * **Success Response:**
 
-**If no sale send stock message on ResultDetails**
-
   * **Code:** 200 <p>
   	**Content:** `ResultDetails : string (1500) `
   		
 * **Error Response:**
+
+**If no sale send stock message on ResultDetails field. This message shown on ecr screen**
 
   * **Code:** 401 UNAUTHORIZED  
     **Content:** `ResultDetails : string (40) `<p>
