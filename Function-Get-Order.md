@@ -46,7 +46,7 @@ _You should send this content for try order web service function_
         "SaleItems": [{
             "Quantity": 1.0,
             "Amount": 5.0,
-            "DepartmentId": 4
+            "DepartmentId": 4,
             "Definition": "URUN 1000",
             "Barcode": "897253786445",
             "Weighable": "H",
